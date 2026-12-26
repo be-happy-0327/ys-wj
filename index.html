@@ -1,13 +1,406 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <h3>to. 운지 윤석</h3>
-    <h3>
-      운지 윤석 가정을 축복하며 틈틈히 잘 만들어볼게요 ~~ to be continue ~~~
-    </h3>
-    <h3>from. 토요일 아침 눈 비비는 혜선 ☀️</h3>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Meta / OG tags - 크롤러는 JS를 실행하지 않으므로 정적 HTML에 직접 박아둠 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://be-happy-0327.github.io/ys-wj/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- [공개 전 미리보기 = 빈 화면] 공개할 때 아래 OPEN-1 ~ OPEN-3 세 줄을 지우기 -->
+    <meta property="og:title" content="🤍" /><!-- OPEN-1 -->
+    <meta property="og:description" content="🤍" /><!-- OPEN-2 -->
+    <meta property="og:image" content="https://be-happy-0327.github.io/ys-wj/images/og/blank.png" /><!-- OPEN-3 -->
+
+    <!-- [공개용 미리보기] 공개할 때 바로 아래 줄(OPEN-4)과 맨 아래 줄(OPEN-5)을 지우기 -->
+    <!-- OPEN-4
+    <meta property="og:title" content="전윤석 & 허운지 결혼합니다." />
+    <meta property="og:description" content="2027년 3월 27일 17시 30분 아펠가모 공덕 7층 마리에홀" />
+    <meta property="og:image" content="https://be-happy-0327.github.io/ys-wj/images/og/1.jpg" />
+    <meta name="description" content="2027년 3월 27일 오후 5시 30분 소중한 분들을 초대합니다." />
+    OPEN-5 -->
+
+    <title>Wedding Invitation</title>
+
+    <!-- Fonts: Pretendard (본문) + Gowun Dodum (히어로 오버레이) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jost:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <!-- 공개 전(CONFIG.open = false)에는 화면이 그려지기 전에 전부 숨김.
+         단, 주소 끝에 ?preview=0327 을 붙이면 공개 전에도 미리보기 가능 -->
+    <script>
+      window.INVITE_VISIBLE =
+        (window.CONFIG && CONFIG.open === true) ||
+        new URLSearchParams(location.search).get("preview") === "0327";
+      if (!window.INVITE_VISIBLE) {
+        document.documentElement.classList.add("is-closed");
+      }
+    </script>
+    <style>
+      html.is-closed body {
+        background: #fff;
+      }
+      html.is-closed body > * {
+        display: none !important;
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <!-- ─── Curtain (Simple Overlay) ─── -->
+    <div id="curtain" class="curtain">
+      <div class="curtain__content">
+        <p class="curtain__names" id="curtainNames"></p>
+        <button class="curtain__btn" id="curtainBtn">열기</button>
+      </div>
+    </div>
+
+    <!-- ─── Background Music ─── -->
+    <!-- 재생/정지는 아래 카세트테이프를 눌러서 -->
+    <audio id="bgmAudio" loop preload="auto"></audio>
+
+    <!-- ─── Toast Notification ─── -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- ─── Photo Viewer Modal ─── -->
+    <div
+      id="photoModal"
+      class="photo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="사진 보기"
+    >
+      <button class="photo-modal__close" id="modalClose" aria-label="닫기">
+        &times;
+      </button>
+      <div class="photo-modal__container" id="modalContainer">
+        <div class="photo-modal__track" id="modalTrack"></div>
+      </div>
+      <div class="photo-modal__controls">
+        <button
+          class="photo-modal__nav photo-modal__nav--prev"
+          id="modalPrev"
+          aria-label="이전 사진"
+        >
+          &#8249;
+        </button>
+        <div class="photo-modal__counter" id="modalCounter"></div>
+        <button
+          class="photo-modal__nav photo-modal__nav--next"
+          id="modalNext"
+          aria-label="다음 사진"
+        >
+          &#8250;
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── Main Content ─── -->
+    <main id="mainContent" class="main-content">
+      <!-- Hero Section -->
+      <section class="section hero" id="hero">
+        <div class="hero__top">
+          <h1
+            class="hero__title animate-item"
+            data-animate="fade-up"
+            id="heroTitle"
+          ></h1>
+          <p
+            class="hero__date animate-item"
+            data-animate="fade-up"
+            id="heroDate"
+          ></p>
+          <img
+            class="hero__photo animate-item"
+            data-animate="fade-up"
+            id="heroPhoto"
+            src=""
+            alt="청첩장 일러스트"
+            width="1620"
+            height="2028"
+            loading="eager"
+          />
+          <a class="hero__scroll" href="#greeting" aria-label="아래로">ˇ</a>
+        </div>
+
+        <!-- 카세트테이프 (첫 화면과 인사말 사이) — 누르면 배경음악 재생/정지 -->
+        <div class="cassette animate-item" data-animate="fade-up">
+          <button
+            class="cassette__btn"
+            id="bgmToggle"
+            type="button"
+            aria-label="배경 음악 재생/일시정지"
+            aria-pressed="false"
+          >
+            <img
+              class="cassette__img"
+              src="audio/1.png"
+              alt="카세트테이프 - 날씨의 요정"
+              width="570"
+              height="354"
+              draggable="false"
+            />
+          </button>
+        </div>
+
+        <!-- Greeting Section -->
+        <section class="section greeting" id="greeting">
+          <div class="section__inner">
+            <!-- <div
+              class="section__divider animate-item"
+              data-animate="fade-in"
+            ></div> -->
+            <p
+              class="greeting__text animate-item"
+              data-animate="fade-up"
+              id="greetingContent"
+            ></p>
+            <div
+              class="greeting__parents animate-item"
+              data-animate="fade-up"
+              id="greetingParents"
+            ></div>
+          </div>
+        </section>
+
+        <!-- Story Section -->
+        <!-- <section class="section story" id="story">
+          <div class="section__inner">
+            <h2
+              class="section__title animate-item"
+              data-animate="fade-up"
+              id="storyTitle"
+            ></h2>
+            <div
+              class="section__divider animate-item"
+              data-animate="fade-in"
+            ></div>
+            <p
+              class="story__text animate-item"
+              data-animate="fade-up"
+              id="storyContent"
+            ></p>
+            <div class="story__photos" id="storyPhotos"></div>
+          </div>
+        </section> -->
+
+        <!-- Gallery Section -->
+        <section class="section gallery" id="gallery">
+          <!-- Polaroid Board: 사진 9장 3×3 -->
+          <div class="polaroid">
+            <div class="polaroid__title" lang="en">Polaroid</div>
+            <div class="polaroid__board-wrap">
+              <div class="polaroid__board" id="galleryGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calendar Actions -->
+        <section class="section calendar-section" id="calendarSection">
+          <div class="section__inner">
+            <!-- <h2 class="section__title animate-item" data-animate="fade-up">
+              예식 일시
+            </h2> -->
+            <div
+              class="section__divider animate-item"
+              data-animate="fade-in"
+            ></div>
+          </div>
+          <img
+            class="calendar__image"
+            src="images/calendar/2.png"
+            alt="예식 일시"
+          />
+          <div class="section__inner">
+            <div class="calendar-actions animate-item" data-animate="fade-up">
+              <a
+                class="btn btn--outline"
+                id="googleCalBtn"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                >Google 캘린더</a
+              >
+              <button class="btn btn--outline" id="icsDownloadBtn">
+                Apple 캘린더
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="section location" id="location">
+          <div class="section__inner">
+            <h2 class="section__title animate-item" data-animate="fade-up">
+              오시는 길
+            </h2>
+            <div
+              class="section__divider animate-item"
+              data-animate="fade-in"
+            ></div>
+            <p
+              class="location__address animate-item"
+              data-animate="fade-up"
+              id="locationAddress"
+            ></p>
+            <p
+              class="location__venue animate-item"
+              data-animate="fade-up"
+              id="locationVenue"
+            ></p>
+            <!-- <div class="location__info">
+              <p class="location__venue" id="locationVenue"></p>
+              <p class="location__hall" id="locationHall"></p>
+              <p class="location__tel" id="locationTel"></p>
+            </div> -->
+            <div class="location__map" id="naverMap"></div>
+
+            <!-- 주소 박스 -->
+            <!-- <div class="address-box">
+              <div class="address-box__text">
+                <p class="address-box__addr" id="addressBoxAddr"></p>
+                <p class="address-box__venue" id="addressBoxVenue"></p>
+              </div>
+              <button class="address-box__copy" id="copyAddressBtn">복사하기</button>
+            </div> -->
+
+            <!-- 지도 앱 링크 -->
+            <div class="location__links">
+              <a
+                class="btn btn--outline"
+                id="kakaoMapBtn"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                >카카오맵</a
+              >
+              <a
+                class="btn btn--outline"
+                id="naverMapBtn"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                >네이버지도</a
+              >
+            </div>
+
+            <hr class="location__hr" />
+
+            <!-- 교통 안내 -->
+            <div class="transport" id="transportList"></div>
+          </div>
+        </section>
+      </section>
+      <!-- Account Section (축의금) -->
+      <section class="section account" id="account">
+        <div class="section__inner">
+          <h2 class="section__title animate-item" data-animate="fade-up">
+            마음 전하는 곳
+          </h2>
+
+          <!-- 신랑측 / 신부측 버튼: 누른 쪽의 안내 문구 + 계좌가 펼쳐짐 -->
+          <div class="account__tabs animate-item" data-animate="fade-up">
+            <button
+              class="btn btn--outline account__tab"
+              type="button"
+              data-side="groom"
+              aria-expanded="false"
+              aria-controls="accountPanel"
+            >
+              신랑측
+              <span class="account__chevron" aria-hidden="true"></span>
+            </button>
+            <button
+              class="btn btn--outline account__tab"
+              type="button"
+              data-side="bride"
+              aria-expanded="false"
+              aria-controls="accountPanel"
+            >
+              신부측
+              <span class="account__chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="account__panel" id="accountPanel" inert>
+            <div class="account__panel-inner">
+              <p class="account__desc">
+                멀리서도 축하의 마음을 전하고 싶으신 분들을 위해<br />
+                계좌번호를 안내드립니다.<br />
+                소중한 축하를 보내주셔서 감사드리며,<br />
+                따뜻한 마음에 깊이 감사드립니다.
+              </p>
+
+              <!-- Groom Accounts -->
+              <div class="account-group" data-side="groom">
+                <h3 class="account-group__title">🤵🏻‍♂️ 신랑 측 계좌번호</h3>
+                <ul class="account-list" id="groomAccountList"></ul>
+              </div>
+
+              <!-- Bride Accounts -->
+              <div class="account-group" data-side="bride">
+                <h3 class="account-group__title">👰🏻‍♀️ 신부 측 계좌번호</h3>
+                <ul class="account-list" id="brideAccountList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Countdown -->
+      <div class="countdown animate-item" data-animate="fade-up" id="countdown">
+        <p class="countdown__label" id="countdownLabel"></p>
+        <div class="countdown__timer">
+          <div class="countdown__item">
+            <span class="countdown__number" id="countDays">0</span>
+            <span class="countdown__unit">일</span>
+          </div>
+          <div class="countdown__sep">:</div>
+          <div class="countdown__item">
+            <span class="countdown__number" id="countHours">0</span>
+            <span class="countdown__unit">시간</span>
+          </div>
+          <div class="countdown__sep">:</div>
+          <div class="countdown__item">
+            <span class="countdown__number" id="countMinutes">0</span>
+            <span class="countdown__unit">분</span>
+          </div>
+          <div class="countdown__sep">:</div>
+          <div class="countdown__item">
+            <span class="countdown__number" id="countSeconds">0</span>
+            <span class="countdown__unit">초</span>
+          </div>
+        </div>
+      </div>
+      <!-- Share -->
+      <div class="share">
+        <button class="share__btn" id="shareBtn" type="button">
+          청첩장 공유하기
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p class="footer__text" id="footerText"></p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>

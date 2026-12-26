@@ -1,0 +1,12 @@
+# 사용하지 않는 예전 가족 사진 (minsu-hyeseon에서 복사됨)
+images/family/
+
+# 갤러리 원본 사진 (용량 큼) — 페이지는 thumb/ 와 large/ 만 사용
+# 원본에서 웹용 사진 만들기: python scripts/make-gallery.py
+images/gallery/*.jpg
+images/gallery/*.JPG
+images/gallery/*.jpeg
+images/gallery/*.png
+
+# 편집기 설정
+.claude/
