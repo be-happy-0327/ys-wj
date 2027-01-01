@@ -406,7 +406,7 @@ a {
 }
 
 .hero__title {
-  font-size: var(--fs-md); /* 14px */
+  font-size: var(--fs-xl); /* 24px */
   font-weight: 600;
   letter-spacing: 1px;
   line-height: 1.6;
