@@ -380,24 +380,21 @@ a {
   background-color: var(--color-white);
 }
 
-/* 첫 화면: 제목 → 날짜 → 일러스트 → ˇ
-   높이를 화면에 딱 맞춤(svh = 주소창·툴바가 다 보일 때의 높이) →
-   어느 기종이든 ˇ까지 한 화면에 들어옴. 공간이 모자라면 일러스트만 비율 유지한 채 줄어듦 */
+/* 첫 화면: 제목 → 날짜 → 일러스트 → ˇ (모두 원래 크기, 화면 가운데 정렬)
+   화면이 짧은 폰은 아래가 살짝 잘려 보이고 스크롤하면 나옴 */
 .hero__top {
   --hero-bg: #ffffff; /* 첫 화면 배경색 (일러스트가 투명 PNG라 그대로 비침) */
-  height: 100vh; /* svh 미지원 구형 브라우저용 */
-  height: 100svh;
-  height: var(
+  min-height: 100vh; /* svh 미지원 구형 브라우저용 */
+  min-height: 100svh;
+  min-height: var(
     --hero-h,
     100svh
-  ); /* script.js가 처음 연 순간의 높이로 고정 (툴바가 숨어도 안 변함) */
-  min-height: 480px; /* 가로 모드 등 극단적으로 낮은 화면에서 글자가 겹치지 않게 */
+  ); /* script.js가 처음 연 순간의 높이로 고정 (인앱 툴바가 숨어도 안 흔들림) */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
-  padding: var(--spacing-xl) var(--spacing-md); /* 위아래 같게 → 내용이 화면 정중앙 */
+  padding: var(--spacing-lg) var(--spacing-md); /* 위아래 같게 → 내용이 화면 정중앙 */
   background-color: var(--hero-bg);
   text-align: center;
   font-family: var(--font-sans); /* 인사말과 같은 글꼴 (Pretendard) */
@@ -406,7 +403,8 @@ a {
 }
 
 .hero__title {
-  font-size: var(--fs-xl); /* 24px */
+  font-size: min(var(--fs-xl), 5.9vw); /* 24px, 좁은 화면에선 한 줄에 들어가게 살짝 줄어듦 */
+  white-space: nowrap; /* 항상 한 줄 */
   font-weight: 600;
   letter-spacing: 1px;
   line-height: 1.6;
@@ -438,23 +436,19 @@ a {
   /* color: var(--color-text-light); */
 }
 
-/* 원본 비율 그대로 (잘림·늘어남 없음)
-   자리가 넉넉하면 원래 크기, 모자라면 높이만 줄고 contain으로 비율 유지 */
+/* 원본 비율·크기 그대로 (화면 높이와 상관없이 항상 폭 100%) */
 .hero__photo {
   display: block;
-  flex: 0 1 auto; /* 늘어나지는 않고, 모자랄 때만 줄어듦 */
-  min-height: 0; /* flex 안에서 이미지가 줄어들 수 있게 */
+  flex: none; /* flex 안에서 눌리거나 늘어나지 않게 */
   width: 100%;
   height: auto;
-  object-fit: contain;
   margin-top: var(--spacing-md); /* 날짜와 일러스트 사이 24px */
 }
 
-/* 첫 화면 맨 아래에 고정 */
+/* 일러스트 바로 아래, 항상 같은 거리 */
 .hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--spacing-md) + var(--safe-bottom));
+  display: block;
+  margin-top: var(--spacing-sm); /* 일러스트와 ˇ 사이 16px */
   font-size: var(--fs-2xl);
   line-height: 1;
   color: var(--color-text-light);
@@ -491,11 +485,11 @@ a {
 @keyframes hero-scroll-bounce {
   0%,
   100% {
-    transform: translate(-50%, 0);
+    transform: translateY(0);
     opacity: 0.5;
   }
   50% {
-    transform: translate(-50%, 6px);
+    transform: translateY(6px);
     opacity: 1;
   }
 }
