@@ -101,7 +101,23 @@
      Hero Section
      ═══════════════════════════════════════════ */
 
+  // 첫 화면 높이를 처음 연 순간의 화면 높이로 고정.
+  // 카카오톡 등 인앱 브라우저는 스크롤하면 툴바가 숨으며 화면이 커지는데,
+  // 그때마다 첫 화면 높이(→ 일러스트 크기)가 바뀌지 않게 함. 가로/세로 전환(폭 변화) 때만 다시 잼.
+  function lockHeroHeight() {
+    const root = document.documentElement;
+    let lastWidth = 0;
+    const update = () => {
+      if (window.innerWidth === lastWidth) return; // 높이만 바뀐 경우(툴바) 무시
+      lastWidth = window.innerWidth;
+      root.style.setProperty("--hero-h", `${window.innerHeight}px`);
+    };
+    update();
+    window.addEventListener("resize", update);
+  }
+
   function initHero() {
+    lockHeroHeight();
     $("#heroPhoto").src = "images/hero/1.png";
     $("#heroTitle").textContent =
       `${CONFIG.groom.name} 그리고 ${CONFIG.bride.name} 결혼합니다`;
