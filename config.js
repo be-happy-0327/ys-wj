@@ -13,11 +13,6 @@
  */
 
 const CONFIG = {
-  // ── 공개 스위치 ──
-  // false: 링크를 열어도 빈 흰 페이지 (음악도 안 나옴)
-  // true : 청첩장 공개  ← 공개할 때 이 줄만 true 로 바꾸고 저장
-  open: false,
-
   // ── 초대장 열기 ──
   useCurtain: false, // 초대장 열기 화면 사용 여부 (true: 사용, false: 바로 본문 표시)
 

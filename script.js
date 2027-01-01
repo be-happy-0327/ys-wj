@@ -766,9 +766,6 @@
      ═══════════════════════════════════════════ */
 
   function init() {
-    // 공개 전이면 아무것도 실행하지 않음 (음악 자동재생 등 방지)
-    if (!window.INVITE_VISIBLE) return;
-
     setMetaTags();
     initCurtain();
     initHero();
