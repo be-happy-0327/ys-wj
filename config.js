@@ -39,6 +39,7 @@ const CONFIG = {
   // ── 메인 (히어로) ──
   groom: {
     name: "전윤석",
+    nameEn: "Jeon Yunseok", // 첫 화면 영문 이름
     phone: "010-2669-4339",
     relation: "아들", // 가족 표시
     father: "전혜성",
@@ -51,6 +52,7 @@ const CONFIG = {
 
   bride: {
     name: "허운지",
+    nameEn: "Heo Woonji", // 첫 화면 영문 이름
     phone: "010-9109-2607",
     relation: "딸", // 가족 표시
     father: "허윤",
@@ -87,7 +89,7 @@ const CONFIG = {
     {
       icon: "🚇",
       title: "지하철",
-      desc: "공덕역 10번 출구 (경의중앙선, 공항철도) 도보 30초",
+      desc: "공덕역 10번 출구 도보 30초",
     },
     {
       icon: "🚌",

@@ -399,15 +399,26 @@ a {
 }
 
 .hero__title {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 1px;
   line-height: 1.6;
   word-break: keep-all;
 }
 
+/* The wedding of / Jeon Yunseok & Heo Woonji */
+.hero__en {
+  margin-top: var(
+    --spacing-lg
+  ); /* 40px: 한글 제목은 위에 따로, 영문+날짜는 한 세트 */
+  font-size: var(--fs-lg);
+  font-weight: 700; /* Bold: SemiBold보다 한 단계 진하게 */
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
 .hero__date {
-  margin-top: var(--spacing-xs);
+  margin-top: var(--spacing-xs); /* 8px: 영문 바로 아래 붙여서 한 세트로 */
   font-size: var(--fs-md);
   letter-spacing: 3px;
   /* color: var(--color-text-light); */
@@ -420,7 +431,7 @@ a {
   width: 100%;
   height: auto;
   object-fit: contain;
-  margin-top: var(--spacing-xl); /* 날짜와 일러스트 사이 64px */
+  margin-top: var(--spacing-lg); /* 날짜와 일러스트 사이 64px */
 }
 
 /* 첫 화면 맨 아래에 고정 */
@@ -443,7 +454,7 @@ a {
 
 .cassette__btn {
   display: block;
-  width: 80%;
+  width: 90%;
   max-width: 570px; /* 원본보다 커지지 않게 */
   margin: 0 auto;
   padding: 0;
@@ -539,7 +550,9 @@ a {
 
 .greeting {
   background-color: var(--color-greeting-bg);
-  padding-bottom: var(--spacing-2xl); /* 80px: 색 있는 폴라로이드 판 앞에서 한 박자 쉬기 */
+  padding-bottom: var(
+    --spacing-2xl
+  ); /* 80px: 색 있는 폴라로이드 판 앞에서 한 박자 쉬기 */
 }
 
 .greeting__text {
@@ -643,7 +656,9 @@ a {
 
 .polaroid {
   position: relative;
-  padding-block: var(--M); /* 판 안쪽 위아래 여백 (MARGIN = 0.07W, 390px 화면에서 약 27px) */
+  padding-block: var(
+    --M
+  ); /* 판 안쪽 위아래 여백 (MARGIN = 0.07W, 390px 화면에서 약 27px) */
   border-radius: var(--P);
   color: var(--polaroid-color);
 }
@@ -891,16 +906,17 @@ a {
   background-color: var(--color-bg);
 }
 
-/* 캘린더 이미지(1080×1080)는 위아래 약 20%가 빈 흰 공간 →
-   화면에서는 그 빈 공간만 잘라서 다른 섹션과 여백을 맞춤 (원본 파일은 그대로).
-   이미지를 바꾸면 aspect-ratio를 지우거나 새 이미지에 맞게 조정할 것. */
+/* 캘린더 이미지(3.png, 963×963)는 내용이 y 145~797 구간, 위아래는 빈 흰 공간 →
+   화면에서는 빈 공간만 잘라서 다른 섹션과 여백을 맞춤 (원본 파일은 그대로).
+   보이는 높이 700px를 내용 중심(y≈471)에 맞춤: (471-350)/(963-700) ≈ 46%.
+   이미지를 바꾸면 aspect-ratio / object-position을 새 이미지에 맞게 조정할 것. */
 .calendar__image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1080 / 700;
+  aspect-ratio: 963 / 700;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 46%;
 }
 
 .calendar-actions {
