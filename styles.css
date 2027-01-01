@@ -387,7 +387,10 @@ a {
   --hero-bg: #ffffff; /* 첫 화면 배경색 (일러스트가 투명 PNG라 그대로 비침) */
   height: 100vh; /* svh 미지원 구형 브라우저용 */
   height: 100svh;
-  height: var(--hero-h, 100svh); /* script.js가 처음 연 순간의 높이로 고정 (툴바가 숨어도 안 변함) */
+  height: var(
+    --hero-h,
+    100svh
+  ); /* script.js가 처음 연 순간의 높이로 고정 (툴바가 숨어도 안 변함) */
   min-height: 480px; /* 가로 모드 등 극단적으로 낮은 화면에서 글자가 겹치지 않게 */
   display: flex;
   flex-direction: column;
@@ -403,7 +406,7 @@ a {
 }
 
 .hero__title {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md); /* 14px */
   font-weight: 600;
   letter-spacing: 1px;
   line-height: 1.6;
@@ -415,15 +418,22 @@ a {
   margin-top: var(
     --spacing-lg
   ); /* 40px: 한글 제목은 위에 따로, 영문+날짜는 한 세트 */
-  font-size: var(--fs-lg);
+  font-size: min(
+    var(--fs-xl),
+    6.2vw
+  ); /* 24px, 좁은 화면(≈390px 미만)에선 한 줄에 들어가게 살짝 줄어듦 */
   font-weight: 700; /* Bold: SemiBold보다 한 단계 진하게 */
   line-height: 1.5;
   word-break: keep-all;
 }
 
+.hero__en-names {
+  white-space: nowrap; /* 이름 중간에서 줄바꿈 안 되게 */
+}
+
 .hero__date {
   margin-top: var(--spacing-xs); /* 8px: 영문 바로 아래 붙여서 한 세트로 */
-  font-size: var(--fs-md);
+  font-size: var(--fs-base); /* 16px */
   letter-spacing: 3px;
   /* color: var(--color-text-light); */
 }
@@ -437,7 +447,7 @@ a {
   width: 100%;
   height: auto;
   object-fit: contain;
-  margin-top: var(--spacing-lg); /* 날짜와 일러스트 사이 64px */
+  margin-top: var(--spacing-md); /* 날짜와 일러스트 사이 24px */
 }
 
 /* 첫 화면 맨 아래에 고정 */

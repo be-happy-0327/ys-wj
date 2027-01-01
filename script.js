@@ -122,7 +122,7 @@
     $("#heroTitle").textContent =
       `${CONFIG.groom.name} 그리고 ${CONFIG.bride.name} 결혼합니다`;
     $("#heroEn").innerHTML =
-      `The wedding of<br />${CONFIG.groom.nameEn} &amp; ${CONFIG.bride.nameEn}`;
+      `The wedding of<br /><span class="hero__en-names">${CONFIG.groom.nameEn} &amp; ${CONFIG.bride.nameEn}</span>`;
     // "2027-03-27" → "27.03.27"
     const [y, m, d] = CONFIG.wedding.date.split("-");
     $("#heroDate").textContent = `${y.slice(2)}.${m}.${d}`;
