@@ -380,11 +380,14 @@ a {
   background-color: var(--color-white);
 }
 
-/* 첫 화면: 제목 → 날짜 → 일러스트 → ˇ */
+/* 첫 화면: 제목 → 날짜 → 일러스트 → ˇ
+   높이를 화면에 딱 맞춤(svh = 주소창·툴바가 다 보일 때의 높이) →
+   어느 기종이든 ˇ까지 한 화면에 들어옴. 공간이 모자라면 일러스트만 비율 유지한 채 줄어듦 */
 .hero__top {
   --hero-bg: #ffffff; /* 첫 화면 배경색 (일러스트가 투명 PNG라 그대로 비침) */
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh; /* svh 미지원 구형 브라우저용 */
+  height: 100svh;
+  min-height: 480px; /* 가로 모드 등 극단적으로 낮은 화면에서 글자가 겹치지 않게 */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -424,10 +427,12 @@ a {
   /* color: var(--color-text-light); */
 }
 
-/* 원본 비율 그대로 (잘림·늘어남 없음) */
+/* 원본 비율 그대로 (잘림·늘어남 없음)
+   자리가 넉넉하면 원래 크기, 모자라면 높이만 줄고 contain으로 비율 유지 */
 .hero__photo {
   display: block;
-  flex: none; /* flex 안에서 눌리거나 늘어나지 않게 */
+  flex: 0 1 auto; /* 늘어나지는 않고, 모자랄 때만 줄어듦 */
+  min-height: 0; /* flex 안에서 이미지가 줄어들 수 있게 */
   width: 100%;
   height: auto;
   object-fit: contain;
